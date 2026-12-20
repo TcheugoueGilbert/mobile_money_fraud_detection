@@ -1,0 +1,7 @@
+services:
+  fraud-api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      MOMOFRAUD_WARM_START: "0"      # set to 1 and mount ./data + artifacts to rebuild recipient state at boot
+    restart: unless-stopped

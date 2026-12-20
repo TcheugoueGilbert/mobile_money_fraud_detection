@@ -1,0 +1,45 @@
+{
+  "model_version": "1.0.0-20261214",
+  "trained_at": "2026-12-14T17:25:59+00:00",
+  "features": [
+    "type_cash_out",
+    "log_amount",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "err_orig",
+    "err_dest",
+    "orig_emptied",
+    "amount_to_balance",
+    "dest_empty_before",
+    "hour_of_day",
+    "is_night",
+    "dest_prior_count",
+    "dest_ema_count",
+    "dest_ema_amount",
+    "hours_since_dest_last"
+  ],
+  "threshold": 0.05685772746801376,
+  "threshold_rule": "F1-best threshold among those with precision >= 0.90",
+  "ema_half_life_hours": 24,
+  "best_iteration": 71,
+  "split": {
+    "train": {
+      "rows": 2645779,
+      "frauds": 5561,
+      "fraud_rate": 0.0021018384377531154
+    },
+    "valid": {
+      "rows": 81080,
+      "frauds": 1052,
+      "fraud_rate": 0.012974839664528861
+    },
+    "test": {
+      "rows": 43550,
+      "frauds": 1600,
+      "fraud_rate": 0.03673938002296211
+    }
+  },
+  "test_pr_auc": 0.9999877450980392
+}

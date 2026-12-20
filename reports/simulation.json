@@ -1,0 +1,24 @@
+{
+  "transactions": 43550,
+  "alerts": 1599,
+  "frauds": 1600,
+  "true_positives": 1599,
+  "false_positives": 0,
+  "missed_frauds": 1,
+  "amount_protected_share": 1.0,
+  "amount_protected": 2658440351.997757,
+  "fraud_amount_total": 2658440351.997757,
+  "latency_ms": {
+    "mean": 0.17148331005752732,
+    "p50": 0.13879300001917727,
+    "p95": 0.3250501500048129,
+    "p99": 0.4673302199921637,
+    "max": 5.184515999985706
+  },
+  "throughput_tx_per_s": 5831.471293996664,
+  "warm_start_seconds": 6.6,
+  "warm_start_rows": 2726859,
+  "batch_stream_max_abs_score_diff": 0.0,
+  "alerts_per_hour_mean": 11.181818181818182,
+  "hours_simulated": 143
+}

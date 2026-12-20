@@ -1,0 +1,46 @@
+# Mobile Money Fraud Detection - central configuration
+data:
+  paysim_path: data/PS_20174392719_1491204439457_log.csv   # Kaggle PaySim (6.36M rows)
+  cache_dir: artifacts/cache
+  transaction_types: [TRANSFER, CASH_OUT]                   # the only types that contain fraud
+  chunk_size: 500000
+
+split:                       # temporal split on the hourly `step` column (1..743)
+  train_end_step: 500        # train:      steps   1-500  (~21 days)
+  valid_end_step: 600        # validation: steps 501-600  (threshold selection)
+                             # test:       steps 601-743  (never touched before final scoring)
+
+features:
+  ema_half_life_hours: 24    # decay used by the streaming per-account features
+
+model:
+  xgboost:
+    n_estimators: 300
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    min_child_weight: 2
+    early_stopping_rounds: 30
+    tree_method: hist
+    n_jobs: 1
+    random_state: 42
+  random_forest:
+    n_estimators: 100
+    max_depth: 14
+    min_samples_leaf: 2
+    n_jobs: 1
+    random_state: 42
+    negatives_sample: 300000
+  logistic_regression:
+    C: 1.0
+    max_iter: 400
+    negatives_sample: 300000
+
+alerting:
+  target_precision: 0.90     # minimum validation precision required of the alert threshold
+  alert_budgets: [0.01, 0.02, 0.03, 0.04, 0.05]   # fractions of traffic an analyst team can review
+
+paths:
+  model_dir: models
+  report_dir: reports

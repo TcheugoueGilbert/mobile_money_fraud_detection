@@ -1,0 +1,16 @@
+{
+  "hours": 743,
+  "transactions": 6362620,
+  "frauds": 8213,
+  "fraud_rate": 0.001290820448180152,
+  "fraud_amount_share": 0.010535206008606487,
+  "legit_acf_lag24": 0.7545873508546511,
+  "fraud_acf_lag24": -0.00425446325921378,
+  "fraud_per_hour_mean": 11.053835800807537,
+  "fraud_per_hour_cv": 0.45190344478421546,
+  "legit_per_hour_cv": 1.5654686531750066,
+  "fraud_rate_train_period": 0.0009173832159288476,
+  "fraud_rate_last_week": 0.011423079055840004,
+  "legit_volume_first_week": 11477.833333333334,
+  "legit_volume_last_week": 955.0535714285714
+}
